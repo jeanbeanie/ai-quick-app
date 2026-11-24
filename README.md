@@ -6,7 +6,7 @@ A small web app that sends an image and a short text to an OpenAI vision model a
 
 1. You pick an image (PNG or JPEG) and type some text in the browser.
 2. The page posts both to `POST /api/generate-response`.
-3. The server (Express + multer) reads the image, sends it with your text to OpenAI (`gpt-4o-mini`, Responses API), and returns the answer as plain text.
+3. The server (Express + multer) reads the image, sends it with your text to OpenAI (`gpt-4o-mini`, Responses API), and returns the answer as JSON.
 4. The uploaded image is deleted from the server after each request.
 
 ## Requirements
@@ -36,12 +36,20 @@ pnpm dev
 
 Then open http://localhost:3000. To use a different port, set `PORT` in `.env`.
 
+## Type checking
+
+```sh
+pnpm typecheck
+```
+
+Runs `tsc` with `noEmit`, so it only reports type errors and writes no files. The app runs through [tsx](https://tsx.is), which is why imports have no file extensions (`tsconfig.json` uses `"module": "preserve"`). Running the files with plain `node` would need `.js` extensions on every relative import.
+
 ## Make it your own
 
 | To change | Edit |
 |---|---|
 | The model, instructions or prompt sent to OpenAI | `config.ts` |
-| How the image and prompt are sent to OpenAI | `generateResponse.js` |
+| How the image and prompt are sent to OpenAI | `generateResponse.ts` |
 | The API route and upload handling | `server.ts` |
 | Page text, layout and styles | `public/index.html` |
 | What the page does on submit | `public/script.js` |

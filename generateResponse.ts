@@ -1,10 +1,9 @@
 import OpenAI from 'openai';
 import { readFile } from 'node:fs/promises';
 import { MODEL, INSTRUCTIONS, buildPrompt } from './config';
-
 const client = new OpenAI();
 
-export default async function generateResponse (imageFile, userText){
+export default async function generateResponse (imageFile:Express.Multer.File, userText?:string){
   const buffer = await readFile(imageFile.path);
   const base64 = buffer.toString('base64');
   const dataUrl = `data:${imageFile.mimetype};base64,${base64}`;

@@ -6,6 +6,7 @@
   "main": "server.ts",
   "scripts": {
     "dev": "tsx watch ./server.ts",
+    "typecheck": "tsc",
     "start": "tsx ./server.ts"
   },
   "keywords": [],

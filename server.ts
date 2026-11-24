@@ -1,5 +1,5 @@
 import './env';
-import express, { Request, Response, NextFunction } from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import multer from 'multer';
 import generateResponse from './generateResponse';
 import { unlink } from 'node:fs/promises';
@@ -54,7 +54,7 @@ app.use((err:unknown, _req:Request, res:Response, next:NextFunction) => {
   next(err);
 })
 
-const PORT = process.env.PORT ?? 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
