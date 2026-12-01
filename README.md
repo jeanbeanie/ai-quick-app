@@ -4,7 +4,7 @@ A small web app that sends an image and a short text to an OpenAI vision model a
 
 ## How it works
 
-1. You pick an image (PNG or JPEG) and type some text in the browser.
+1. You pick an image (PNG or JPEG) and type some text in the browser. The page shows a preview of the image.
 2. The page posts both to `POST /api/generate-response`.
 3. The server (Express + multer) reads the image, sends it with your text to OpenAI (`gpt-4o-mini`, Responses API), and returns the answer as JSON.
 4. The uploaded image is deleted from the server after each request.
