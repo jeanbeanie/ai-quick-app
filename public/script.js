@@ -2,18 +2,42 @@
 const form = document.querySelector('#myForm');
 const imageInput = document.querySelector('#imageInput');
 const imageSelectedDisplay = document.querySelector("#imageSelectedDisplay");
+const imagePreview = document.querySelector("#imagePreview");
 const responseContent = document.querySelector("#responseContent");
 const submitBtn = document.querySelector("#submitBtn");
 
-// update file label if input changes
-imageInput.addEventListener('change', (e) => {
-  // check if file was added
-  if(imageInput.files.length > 0){
-    imageSelectedDisplay.textContent = imageInput.files[0].name
-  } else {
-    imageSelectedDisplay.textContent = 'No file selected';
+let previewUrl = null;
+
+const ALLOWED_TYPES = ['image/png', 'image/jpeg'];
+
+// update file label and preview if input changes
+imageInput.addEventListener('change', () => {
+  // free memory held by previous preview if it there is one
+  if(previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
   }
-})
+
+  const file = imageInput.files[0];
+
+  if(file && ALLOWED_TYPES.includes(file.type)){
+    imageSelectedDisplay.textContent = file.name;
+    previewUrl = URL.createObjectURL(file);
+    imagePreview.src = previewUrl;
+    imagePreview.classList.add('visible');
+  } else {
+    //nothing valid to show
+    imagePreview.removeAttribute('src');
+    imagePreview.classList.remove('visible');
+    
+    if(file) { // file picked but is wrong file type
+      imageInput.value = '';
+      imageSelectedDisplay.textContent = 'Please choose a PNG or JPEG image!';
+    } else {
+      imageSelectedDisplay.textContent = 'No file selected.'
+    }
+  }
+});
 
 // main form handler
 form.addEventListener('submit', async (e) => {
