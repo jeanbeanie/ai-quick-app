@@ -12,7 +12,7 @@ const ALLOWED_TYPES = ['image/png', 'image/jpeg'];
 
 // update file label and preview if input changes
 imageInput.addEventListener('change', () => {
-  // free memory held by previous preview if it there is one
+  // free memory held by previous preview if there is one
   if(previewUrl) {
     URL.revokeObjectURL(previewUrl);
     previewUrl = null;

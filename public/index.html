@@ -9,7 +9,6 @@
   h1 { 
     text-align: center;
   }
-  
   body {
     background-color: #111;
     color: #aaa;
@@ -19,7 +18,6 @@
     padding: 3rem 0;
     font-family: system-ui;
   }
-  
   textarea {
     width: -webkit-fill-available;
     height: 100px;
@@ -28,7 +26,6 @@
     border-radius: 8px;
     padding: 1rem;
   }
-  
   .custom-btn {
     background-color: black;
     align-content: center;
@@ -38,7 +35,6 @@
     cursor: pointer;
     border-radius: 4px;
   }
-  
   #responseContent {
     border: 2px solid #000;
     border-radius: 12px;
@@ -48,32 +44,30 @@
     overflow: auto;
     white-space: pre-wrap;
   }
-  
   #submitForm {
     padding: 1rem;
     justify-self: center;
     width: 100%;
   }
-  
   #imageInputDisplay {display: inline-flex}
-  
   /*hide default ugly file upload btn*/
-  #imageInput { display:none; }
-  
+  #imageInput {display:none;}
   #imagePreview {
     display: none;
-    max-width: 100%;
-    max-height: 150px;
-    margin: 1rem 0;
+    max-width: 100px;
+    max-height: 64px;
     border-radius: 8px;
   }
-  
   #imagePreview.visible {
     display: block;
   }
-  
-  #submitBtn {float:right;}
-  
+  #formActions {
+    display:flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 64px;
+  }
+  #submitBtn {margin-left:auto;}
   footer {
     margin-top: 2rem;
   }
@@ -94,7 +88,7 @@
           aria-label="Text to go with your image"
           placeholder="Add some text to go with your image (optional)..."
         ></textarea>
-
+      <div id="formActions">
         <div id="imageInputDisplay">
           <label for="imageInput" class="custom-btn">Select img</label>
           <input
@@ -109,6 +103,7 @@
         <img id="imagePreview" alt="Preview of the selected image">
 
         <button class="custom-btn" id="submitBtn" type="submit">Submit!</button>
+      </div>
       </form>
     </div>
     <footer>
