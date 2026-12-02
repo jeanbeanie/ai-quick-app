@@ -2,7 +2,6 @@ import './env';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import multer from 'multer';
 import generateResponse from './generateResponse';
-import { unlink } from 'node:fs/promises';
 
 const app = express();
 
@@ -13,8 +12,9 @@ const app = express();
 app.use(express.static('public'));
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10MB
+
 const upload = multer({
-  dest: 'uploads/',
+  storage: multer.memoryStorage(), // keep file in memory as a Buffer
   limits: { fileSize: MAX_IMAGE_BYTES},
   fileFilter: (_req, file, cb) => {
     const allowed = ['image/png', 'image/jpeg'];
@@ -37,8 +37,6 @@ app.post('/api/generate-response', upload.single('imageInput'), async (req, res)
   } catch (err) {
     console.error(err);
     res.status(500).json({error: 'Something went wrong generating the response.'});
-  } finally {
-    await unlink(req.file.path).catch(console.error);
   }
 });
 
