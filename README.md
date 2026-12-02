@@ -6,8 +6,8 @@ A small web app that sends an image and a short text to an OpenAI vision model a
 
 1. You pick an image (PNG or JPEG) and type some text in the browser. The page shows a preview of the image.
 2. The page posts both to `POST /api/generate-response`.
-3. The server (Express + multer) reads the image, sends it with your text to OpenAI (`gpt-4o-mini`, Responses API), and returns the answer as JSON.
-4. The uploaded image is deleted from the server after each request.
+3. The server (Express + multer) receives the image in memory, sends it with your text to OpenAI (`gpt-4o-mini`, Responses API), and returns the answer as JSON.
+4. The image is never written to disk. It is discarded when the request ends.
 
 ## Requirements
 
@@ -78,6 +78,7 @@ curl -F "textInput=What colour is this?" \
 
 - Images you upload are sent to OpenAI. Every request is billed to your API key.
 - There is no login or rate limit. Uploads are limited to 10 MB, allowed types PNG or JPEG. Add login and rate limiting before putting the app on the public internet.
+- Each request holds its image in memory (up to 10 MB), so many simultaneous uploads use more RAM.
 - Keep your `.env` file private. It is already listed in `.gitignore`.
 
 ## License
