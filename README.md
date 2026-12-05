@@ -44,13 +44,22 @@ pnpm typecheck
 
 Runs `tsc` with `noEmit`, so it only reports type errors and writes no files. The app runs through [tsx](https://tsx.is), which is why imports have no file extensions (`tsconfig.json` uses `"module": "preserve"`). Running the files with plain `node` would need `.js` extensions on every relative import.
 
+## Tests
+
+```sh
+pnpm test
+```
+
+Runs the tests with Node's built-in test runner, through [tsx](https://tsx.is). The tests call the app directly on a free port and use a dummy `OPENAI_API_KEY`, so they never call OpenAI and need no `.env` file.
+
 ## Make it your own
 
 | To change | Edit |
 |---|---|
 | The model, instructions or prompt sent to OpenAI | `config.ts` |
 | How the image and prompt are sent to OpenAI | `generateResponse.ts` |
-| The API route and upload handling | `server.ts` |
+| The API route and upload handling | `app.ts` |
+| The port and server start | `server.ts` |
 | Page text, layout and styles | `public/index.html` |
 | What the page does on submit | `public/script.js` |
 
@@ -63,7 +72,7 @@ The page sends a `multipart/form-data` `POST` to `/api/generate-response` with a
 | 200 | `{ "text": "..." }` | The model answered |
 | 400 | `{ "error": "Please select a PNG or JPEG image!" }` | No file, or not a PNG or JPEG |
 | 400 | `{ "error": "Invalid upload." }` | The file was sent under a field name other than `imageInput` |
-| 413 | `{ "error": "Image is too large (max 10MB)." }` | The file is over the size limit (`MAX_IMAGE_BYTES` in `server.ts`) |
+| 413 | `{ "error": "Image is too large (max 10MB)." }` | The file is over the size limit (`MAX_IMAGE_BYTES` in `app.ts`) |
 | 500 | `{ "error": "Something went wrong generating the response." }` | The OpenAI request failed, details are in the server log |
 
 Example:
