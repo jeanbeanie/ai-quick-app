@@ -60,6 +60,10 @@ pnpm test
 
 Runs the tests with Node's built-in test runner, through [tsx](https://tsx.is). The tests call the app directly on a free port and use a dummy `OPENAI_API_KEY`, so they never call OpenAI and need no `.env` file.
 
+## CI
+
+GitHub Actions runs `pnpm lint`, `pnpm typecheck` and `pnpm test` on every pull request and on every push to `main`. The workflow is `.github/workflows/ci.yml`.
+
 ## Make it your own
 
 | To change | Edit |
