@@ -59,7 +59,7 @@ form.addEventListener('submit', async (e) => {
       ? data.text 
       : data.error ?? 'Something went wrong.';
   } catch (err) {
-    responseContent.textContent = `Request failed: ${err}`
+    responseContent.textContent = `Request failed: ${String(err)}`
   } finally {
     submitBtn.disabled = false;
   }
