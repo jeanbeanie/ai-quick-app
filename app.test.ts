@@ -8,7 +8,7 @@ test('POST /api/generate-response without an image returns 400', async(t) => {
   // port 0 asks the OS for any free port
   const server = app.listen(0);
   t.after(() => server.close());
-  await once(server, 'listening');
+  once(server, 'listening');
   const { port } = server.address() as AddressInfo;
 
   // a text field but no file
